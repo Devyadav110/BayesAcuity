@@ -1,6 +1,9 @@
+"""Bayesian posterior update utilities."""
+
 import numpy as np
 
 def update_posterior(prior_weights: list|np.ndarray, likelihoods: list|np.ndarray) :
+    """Multiply priors by likelihoods and normalize the result."""
     if len(prior_weights) != len(likelihoods) :
         raise ValueError("Length of both the arrays should be same")
     unnormalized_weights = []

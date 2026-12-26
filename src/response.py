@@ -1,6 +1,13 @@
+"""Psychometric response probability models."""
+
 import numpy as np
 
 def floored_exponential_vrf(x, k0, k1, tau:float, c:float) :
+    """Calculate a response probability using a floored exponential curve.
+
+    ``k0`` is the lower threshold, ``k1`` is the upper threshold, ``tau`` is
+    the target probability at ``k1``, and ``c`` is the lower guessing floor.
+    """
     
     if np.any(k1 <= k0):
         raise ValueError("K1 must be greater than K0.")

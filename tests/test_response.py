@@ -1,3 +1,5 @@
+"""Tests for the psychometric response model."""
+
 import pytest
 import numpy as np
 from src.response import floored_exponential_vrf
@@ -18,6 +20,7 @@ from src.response import floored_exponential_vrf
     ),
 ])
 def test_vrf(x, k0, k1, tau, c, expected) :
+    """Verify response values across the threshold range and NumPy input."""
     result = floored_exponential_vrf(
         x, k0, k1, tau, c
     )
@@ -25,6 +28,7 @@ def test_vrf(x, k0, k1, tau, c, expected) :
     np.testing.assert_allclose(result, expected)
 
 def test_invalid_parameter_order():
+    """Reject thresholds in which k1 does not exceed k0."""
     with pytest.raises(ValueError, match="K1 must be greater than K0"):
         floored_exponential_vrf(
             x=10.0,
@@ -35,6 +39,7 @@ def test_invalid_parameter_order():
         )
 
 def test_invalid_probability_parameters():
+    """Reject a floor probability above the target probability."""
     with pytest.raises(ValueError):
         floored_exponential_vrf(
             x=15.0,
