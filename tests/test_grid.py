@@ -35,10 +35,13 @@ def test_create_uniform_prior():
     k1 = np.array([[0.5, 0.6], [0.5, 0.6]])
 
     prior = create_uniform_prior(k0, k1)
+    prior_sum = np.sum(prior)
 
     assert prior.shape == k0.shape
     np.testing.assert_allclose(prior, 0.25)
     assert prior.dtype == np.float32
+    np.testing.assert_approx_equal(prior_sum, 1.0)
+    
 
 
 def test_create_uniform_prior_rejects_mismatched_shapes():
