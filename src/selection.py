@@ -76,9 +76,6 @@ def calculate_eig_k1(
 ) -> float:
     """Return the expected information gain of observing a stimulus ``x``."""
 
-    marginalized_k0(joint_posterior)
-    calculate_likelihood_matrix(x, 0, k0, k1, tau, c, slip)
-
     prior_entropy = calculate_entropy(marginalized_k0(joint_posterior))
     expected_entropy = 0
     for i in (0, 1):

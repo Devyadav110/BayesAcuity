@@ -43,6 +43,8 @@ def floored_exponential_vrf(x, k0, k1, tau:float, c:float) :
         raise ValueError("Probabilities cannot be greater than 1 or less than 0")
     if c > tau:
         raise ValueError("Cannot have the target probability less than the random guessing probability")
+    if c == 1:
+        return np.ones_like(np.asarray(x, dtype=float) * np.ones_like(k0, dtype=float))
 
     exponent = (x - k0) / (k1 - k0)
 
