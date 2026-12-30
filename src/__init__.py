@@ -1,1 +1,1 @@
-"""BayesAcuity package."""
+"""BayesAcuity package for Bayesian psychometric parameter inference."""

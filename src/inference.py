@@ -6,20 +6,35 @@ from . import likelihood as likelihood
 
 def update_posterior(
     prior_weights: list | np.ndarray,
-    likelihood_matrix: list | np.ndarray
-) -> np.ndarray :
-    """Multiply priors by likelihoods and normalize the result."""
+    likelihood_matrix: list | np.ndarray,
+    constant: bool = False
+) -> np.ndarray | tuple[np.ndarray, float]:
+    """Multiply prior weights by likelihoods and normalize the posterior.
+
+    Set ``constant`` to also return the normalization constant for applications
+    that weight posterior entropy by the probability of an observation.
+    """
+
+    if not isinstance(constant, (bool, np.bool_)):
+        raise TypeError("constant must be a boolean")
+    if isinstance(prior_weights, (bool, np.bool_)) or not isinstance(prior_weights, (list, tuple, np.ndarray)):
+        raise TypeError("prior_weights must be a numeric array")
+    if isinstance(likelihood_matrix, (bool, np.bool_)) or not isinstance(likelihood_matrix, (list, tuple, np.ndarray)):
+        raise TypeError("likelihood_matrix must be a numeric array")
 
     prior_weights = np.asarray(prior_weights)
     likelihood_matrix = np.asarray(likelihood_matrix)
 
-    if prior_weights.shape != likelihood_matrix.shape :
+    if prior_weights.shape != likelihood_matrix.shape:
         raise ValueError("Shape of both the arrays should be same")
-
-    if not (np.all(np.isfinite(prior_weights)) or np.all(np.isfinite(likelihood_matrix))) :
-        raise ValueError("Both the array should have finite value")
-    if np.any((prior_weights < 0) | (likelihood_matrix < 0)) :
-        raise ValueError("Cannot have non-negative weights")
+    if not np.issubdtype(prior_weights.dtype, np.number) or not np.issubdtype(likelihood_matrix.dtype, np.number):
+        raise TypeError("prior_weights and likelihood_matrix must contain numeric values")
+    if np.iscomplexobj(prior_weights) or np.iscomplexobj(likelihood_matrix):
+        raise TypeError("prior_weights and likelihood_matrix must contain real values")
+    if not np.all(np.isfinite(prior_weights)) or not np.all(np.isfinite(likelihood_matrix)):
+        raise ValueError("Both arrays must contain only finite values")
+    if np.any(prior_weights < 0) or np.any(likelihood_matrix < 0):
+        raise ValueError("Prior weights and likelihoods cannot be negative")
     
     unnormalized_weights = np.multiply(prior_weights, likelihood_matrix)
 
@@ -28,6 +43,8 @@ def update_posterior(
         raise ValueError("Normalization constant cannot be negative or zero")
 
     normalized = unnormalized_weights / normalization_const
+    if constant : 
+        return normalized, normalization_const
 
     return normalized 
 
