@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bayesacuity"
+version = "0.1.0"
+description = "Bayesian psychometric inference and adaptive acuity testing"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+    { name = "Devyadav110" }
+]
+keywords = ["bayesian", "psychophysics", "acuity", "adaptive-testing"]
+dependencies = [
+    "numpy>=1.24",
+]
+
+[project.urls]
+Repository = "https://github.com/Devyadav110/BayesAcuity"
+
+[project.optional-dependencies]
+test = [
+    "pytest>=7",
+    "pytest-cov>=4",
+]
+dev = [
+    "pytest>=7",
+    "pytest-cov>=4",
+]
+
+[tool.setuptools.packages.find]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+addopts = "-ra --strict-markers"
+testpaths = ["tests"]
+
+[tool.coverage.run]
+branch = true
+source = ["src"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
