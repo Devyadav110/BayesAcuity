@@ -3,7 +3,7 @@ from .likelihood import calculate_likelihood_matrix
 from .inference import update_posterior, marginalized_k0
 
 
-def _validate_numeric_vector(name: str, values) -> np.ndarray:
+def _validate_numeric_vector(name: str, values) -> np.ndarray :
     """Return a validated, non-empty one-dimensional real numeric array."""
 
     if isinstance(values, (bool, np.bool_)) or not isinstance(values, (list, tuple, np.ndarray)):
@@ -24,7 +24,7 @@ def select_next_size_ppm(
     k1_values: list | tuple | np.ndarray,
     marginal_posterior: list | tuple | np.ndarray,
     rng: np.random.Generator | None = None
-) -> float:
+) -> float :
     """Choose a k1 candidate using a validated marginal posterior."""
 
     k1_values = _validate_numeric_vector("k1_values", k1_values)
@@ -47,7 +47,7 @@ def select_next_size_ppm(
     x_next = rng.choice(k1_values, p=marginal_posterior)
     return x_next
 
-def calculate_entropy(probabilities: list | tuple | np.ndarray) -> float:
+def calculate_entropy(probabilities: list | tuple | np.ndarray) -> float :
     """Calculate Shannon entropy in bits for a valid probability distribution."""
 
     probabilities = _validate_numeric_vector("probabilities", probabilities)
@@ -73,7 +73,7 @@ def calculate_eig_k1(
     tau: float,
     c: float,
     slip: float
-) -> float:
+) -> float :
     """Return the expected information gain of observing a stimulus ``x``."""
 
     prior_entropy = calculate_entropy(marginalized_k0(joint_posterior))
@@ -97,7 +97,7 @@ def select_next_size_eig(
     tau: float,
     c: float,
     slip: float
-) -> tuple[float, float]:
+) -> tuple[float, float] :
     """Choose the candidate size with the largest expected information gain."""
 
     candidates_sizes = _validate_numeric_vector("candidates_sizes", candidates_sizes)
